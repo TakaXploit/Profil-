@@ -1,0 +1,54 @@
+require('dotenv').config()
+const TelegramBot = require('node-telegram-bot-api')
+
+// Token bot langsung dimasukkan
+const bot = new TelegramBot('8284091720:AAFx6kL28FS7uoRUzrw9ArECRXTS8bX_758', { polling: true })
+
+// Data tetap
+const BOT_PHOTO_URL = "https://files.catbox.moe/y08zs3.jpg"
+const BOT_DESCRIPTION = "```Takabaik [ ! ], Пожалуйста, используйте его с умом и не злоупотребляйте им, помните, не продавайте его!!!```"
+
+const unhardText = `Здравствуйте, WhatsApp! Почему мой WhatsApp заблокирован, хотя мне что-то нужно? Пожалуйста, разблокируйте его как можно скорее. Пожалуйста, позвоните на мой номер телефона 62xxxx как можно скорее.... спасибо WhatsApp`
+
+const kedipText = `私の行動をお詫び申し上げます。ここにお詫び申し上げます。私のWhatsAppアカウントのブロックを解除していただきますようお願いいたします。ご協力ありがとうございます。WhatsApp番号+62xxxxx`
+
+// === Command: /start ===
+bot.on('message', (msg) => {
+  const chatId = msg.chat.id
+  const text = msg.text
+
+  if (text === '/start') {
+    bot.sendPhoto(chatId, BOT_PHOTO_URL, {
+      caption: `Добро пожаловать в *Unband Botzz*\n\n${BOT_DESCRIPTION}`,
+      parse_mode: 'Markdown',
+      reply_markup: {
+        inline_keyboard: [
+          [{ text: "🔓 Unband", callback_data: "menu_unband" }],
+          [{ text: "📞 Contacts Owner", url: "https://t.me/Takanoper" }]
+        ]
+      }
+    })
+  }
+
+  if (text === '/unhard') {
+    bot.sendMessage(chatId, unhardText)
+  }
+
+  if (text === '/kedip') {
+    bot.sendMessage(chatId, kedipText)
+  }
+
+  if (text === '/Tqto') {
+    bot.sendMessage(chatId, "tqto @Takanoper & all pt taka")
+  }
+})
+
+// === Callback tombol ===
+bot.on('callback_query', (query) => {
+  const chatId = query.message.chat.id
+  const data = query.data
+
+  if (data === 'menu_unband') {
+    bot.sendMessage(chatId, "🔧 Berikut list fitur Unband:\n\n/unhard\n/kedip\n/untuk")
+  }
+})
